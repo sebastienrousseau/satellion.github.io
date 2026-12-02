@@ -7,6 +7,21 @@ All notable changes to satellion.com are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions move by
 0.0.1 a release, as across the passmcp family.
 
+## [Unreleased]
+
+### Changed
+
+- **Built against passmcp 0.0.11.** The check count (143 checks in nine
+  phases, after passmcp's four new MCP `2026-07-28` checks), the sample
+  report readout and the product page's `go install` line come from
+  passmcp 0.0.11.
+- **SSG 0.0.77.** The Makefile, both workflows and the docs move from
+  0.0.68 to 0.0.77. 0.0.77 links the fingerprinted highlight stylesheet
+  itself, so the copy published as `/highlight.css` is gone.
+- **CI**: `github/codeql-action` 4.39.5,
+  `DavidAnson/markdownlint-cli2-action` 25.1.0, `actions/setup-go` 7.1.0
+  and `ossf/scorecard-action` 2.6.0 (#21).
+
 ## [0.0.10] - 2026-11-13
 
 ### Added
