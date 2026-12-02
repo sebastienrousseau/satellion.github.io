@@ -17,7 +17,7 @@ PASSMCP_REF  ?= $(shell git ls-remote --tags --refs --sort=-v:refname $(PASSMCP_
 PASSMCP_GRAPH_REPO ?= https://github.com/sebastienrousseau/passmcp-graph
 # The latest release tag unless one is named: make site PASSMCP_GRAPH_REF=v0.0.10
 PASSMCP_GRAPH_REF  ?= $(shell git ls-remote --tags --refs --sort=-v:refname $(PASSMCP_GRAPH_REPO) 'v*' | head -n1 | sed 's|.*refs/tags/||')
-SSG_VERSION ?= 0.0.68
+SSG_VERSION ?= 0.0.77
 # Every SSG build refuses any other version.
 SSG_PIN = v=$$(ssg --version 2>/dev/null | awk '{print $$2}'); [ "$$v" = "$(SSG_VERSION)" ] || { echo "ssg $(SSG_VERSION) required, found '$$v'" >&2; exit 1; }
 WORK := .build
@@ -225,9 +225,6 @@ core:
 	mkdir -p $(DIST)/brand && cp -R brand/satellion $(DIST)/brand/
 	cp brand/satellion/favicon.ico brand/satellion/favicon.svg brand/satellion/apple-touch-icon.png $(DIST)/
 	mkdir -p $(DIST)/passmcp && cp brand/passmcp/* $(DIST)/passmcp/
-	# SSG 0.0.68 links /highlight.css but writes it fingerprinted; publish
-	# it under the linked name too until SSG rewrites that link itself.
-	for f in $(DIST)/highlight.*.css; do [ -e "$$f" ] && cp "$$f" $(DIST)/highlight.css; done
 	# security.txt (RFC 9116), from content/index.md's security_* keys. SSG
 	# writes it at the root; the RFC's location is /.well-known/. The check
 	# fails the build when Expires is under 30 days away (EU CRA).
