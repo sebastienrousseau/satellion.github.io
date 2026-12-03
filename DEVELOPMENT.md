@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Development
@@ -12,7 +12,7 @@ build works is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Tool | Version | Needed for | Enforced by |
 |---|---|---|---|
 | Python | 3.12 or later | `make test`, `make coverage`, `make core` | `ci.yml` and `pages.yml` run 3.12 |
-| SSG | exactly 0.0.68 | `make core`, `make site` | the Makefile's `core` target refuses any other version |
+| SSG | exactly 0.0.77 | `make core`, `make site` | the Makefile's `core` target refuses any other version |
 | Go | stable | `make site` (builds passmcp) | `pages.yml` |
 | git, network access to GitHub | any | `make site` (clones passmcp at a release) | `pages.yml` |
 | Node.js (`npx`), codespell | any | `make lint` | `docs-lint.yml` |
@@ -21,7 +21,7 @@ build works is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 Install SSG with Cargo:
 
 ```sh
-cargo install ssg --locked --version 0.0.68
+cargo install ssg --locked --version 0.0.77
 ```
 
 `make coverage`, `make complexity` and `make ruff` create `.build/venv-test` and install
