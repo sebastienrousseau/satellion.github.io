@@ -1,16 +1,16 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 
 version = 1
 SPDX-PackageName = "satellion.com"
-SPDX-PackageSupplier = "Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-PackageSupplier = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/satellion.github.io"
 
 # Images and formats that take no comment.
 [[annotations]]
 path = ["images/**", ".gitignore", ".github/demo.gif"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 # The layouts are vendored from the passmcp theme in the SSG theme suite
@@ -21,7 +21,7 @@ SPDX-License-Identifier = "GPL-3.0-only"
 [[annotations]]
 path = ["_layouts/**"]
 precedence = "override"
-SPDX-FileCopyrightText = "2024 - 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2024 - 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "MIT"
 
 # The site's one Content-Security-Policy, written for this site, not
@@ -29,7 +29,7 @@ SPDX-License-Identifier = "MIT"
 [[annotations]]
 path = ["_layouts/csp.html"]
 precedence = "override"
-SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 # The passmcp-graph demo's layouts are vendored from the Control Centre
@@ -46,7 +46,7 @@ SPDX-License-Identifier = "GPL-3.0-only"
 [[annotations]]
 path = ["graph-demo/_layouts/**"]
 precedence = "override"
-SPDX-FileCopyrightText = "2024 - 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2024 - 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "MIT"
 
 # passmcp's icons, copied from passmcp's brand/ at the release the site is
@@ -54,7 +54,7 @@ SPDX-License-Identifier = "MIT"
 [[annotations]]
 path = ["brand/passmcp/**"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 # The Satellion logo, the lion and the wordmark, published under the site's
@@ -62,5 +62,5 @@ SPDX-License-Identifier = "GPL-3.0-only"
 [[annotations]]
 path = ["brand/satellion/**"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "GPL-3.0-only"
