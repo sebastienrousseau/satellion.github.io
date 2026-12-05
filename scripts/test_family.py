@@ -182,10 +182,12 @@ class Render(unittest.TestCase):
                 family.load(text)
 
     def test_deeply_nested_json_is_refused_not_crashed(self):
-        # json.loads raises RecursionError, not ValueError, past Python's
-        # recursion limit.
+        # json.loads raises RecursionError, not ValueError, past its depth
+        # limit. That limit depends on the build: Homebrew's CPython
+        # 3.15.2 decodes 100,000 levels and stops short of 1,000,000, so
+        # go well past both.
         with self.assertRaisesRegex(ValueError, "nested too deeply"):
-            family.load("[" * 100_000)
+            family.load("[" * 10_000_000)
 
     def test_a_repository_name_cannot_leave_its_link(self):
         # The repository goes into an href; a quote in it would add
