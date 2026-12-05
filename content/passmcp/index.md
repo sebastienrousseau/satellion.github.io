@@ -101,7 +101,7 @@ graph_alt: "passmcp-graph's command centre: two configured clients joined to fou
 graph_caption: "passmcp-graph's published fixture graph, rendered share-safe by passmcp-graph dashboard from"
 graph_cta: "Open the live demo"
 graph_cta_secondary: "passmcp-graph on GitHub"
-graph_version: "0.0.10"
+graph_version: "0.0.11"
 
 trust_eyebrow: "Trust"
 trust_title: "Auditable the way it asks servers to be."

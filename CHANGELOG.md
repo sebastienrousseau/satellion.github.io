@@ -7,7 +7,7 @@ All notable changes to satellion.com are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions move by
 0.0.1 a release, as across the passmcp family.
 
-## [Unreleased]
+## [0.0.11] - 2026-12-03
 
 ### Changed
 

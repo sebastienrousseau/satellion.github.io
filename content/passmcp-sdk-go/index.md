@@ -25,7 +25,7 @@ lead: "Apache-2.0 Go MCP client and server SDK with capability-gated 2026-07-28 
 ---
 
 ```sh
-go get satellion.com/passmcp-sdk-go@v0.0.10
+go get satellion.com/passmcp-sdk-go@v0.0.11
 ```
 
 - Source: [github.com/sebastienrousseau/passmcp-sdk-go](https://github.com/sebastienrousseau/passmcp-sdk-go)
