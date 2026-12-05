@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 name: "Satellion"
 title: "satellion.com/passmcp-reporting"
@@ -25,7 +25,7 @@ lead: "The attestation format passmcp writes about MCP servers and A2A agents, i
 ---
 
 ```sh
-go get satellion.com/passmcp-reporting@v0.0.10
+go get satellion.com/passmcp-reporting@v0.0.11
 ```
 
 - Source: [github.com/sebastienrousseau/passmcp-reporting](https://github.com/sebastienrousseau/passmcp-reporting)

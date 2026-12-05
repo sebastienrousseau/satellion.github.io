@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 name: "Satellion"
 title: "satellion.com/passmcp-registry"
@@ -25,7 +25,7 @@ lead: "A signed public scorecard of the remote servers in the MCP Registry: each
 ---
 
 ```sh
-go install satellion.com/passmcp-registry/cmd/passmcp-registry@v0.0.10
+go install satellion.com/passmcp-registry/cmd/passmcp-registry@v0.0.11
 ```
 
 - Source: [github.com/sebastienrousseau/passmcp-registry](https://github.com/sebastienrousseau/passmcp-registry)

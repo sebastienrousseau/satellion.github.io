@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 """Tests for release_page.py. Run: python3 -m unittest discover -s scripts"""
 
@@ -17,7 +17,7 @@ import release_page
 
 # The shapes GitHub's notes and a highlights file take: a New Contributors
 # section, the runs of blank lines GitHub leaves, an SPDX header.
-HIGHLIGHTS = """<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+HIGHLIGHTS = """<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 ## Highlights ⭐️

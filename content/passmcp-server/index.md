@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 name: "Satellion"
 title: "satellion.com/passmcp-server"
@@ -25,7 +25,7 @@ lead: "passmcp as MCP tools, so an agent can evaluate a server, or check an atte
 ---
 
 ```sh
-go install satellion.com/passmcp-server/cmd/passmcp-server@v0.0.10
+go install satellion.com/passmcp-server/cmd/passmcp-server@v0.0.11
 ```
 
 - Source: [github.com/sebastienrousseau/passmcp-server](https://github.com/sebastienrousseau/passmcp-server)
