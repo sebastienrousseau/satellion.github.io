@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """The site's family table agrees with the README's ecosystem table.
 
-_layouts/family.html is shown on the company page and on passmcp's page.
+_layouts/partials/family.html is shown on the company page and on passmcp's page.
 These tests hold it to the README: the same components, each linking its
 repository, each with a concrete status that links its release or the
 changelog tracking it, and a Go module page for every Go component.
@@ -38,7 +38,7 @@ def readme_components():
 
 
 def site_rows():
-    return ROW.findall((ROOT / "_layouts" / "family.html").read_text())
+    return ROW.findall((ROOT / "_layouts" / "partials" / "family.html").read_text())
 
 
 class Family(unittest.TestCase):
@@ -50,7 +50,9 @@ class Family(unittest.TestCase):
         self.assertEqual(site, readme_components())
 
     def test_every_status_is_concrete_and_links_its_evidence(self):
-        versions = set(re.findall(r"Released in (\d+\.\d+\.\d+)", (ROOT / "_layouts" / "family.html").read_text()))
+        versions = set(
+            re.findall(r"Released in (\d+\.\d+\.\d+)", (ROOT / "_layouts" / "partials" / "family.html").read_text())
+        )
         self.assertEqual(len(versions), 1, "the family is in lockstep: one version")
         v = versions.pop()
         for url, name, status in site_rows():
@@ -61,7 +63,7 @@ class Family(unittest.TestCase):
 
     def test_no_vague_status_appears_on_either_page(self):
         vague = re.compile(r"\b(Shipping|Shipped|Available|Planned|Coming soon)\b")
-        for path in ("_layouts/family.html", "_layouts/index.html", "_layouts/company.html"):
+        for path in ("_layouts/partials/family.html", "_layouts/index.html", "_layouts/company.html"):
             with self.subTest(path=path):
                 self.assertIsNone(vague.search((ROOT / path).read_text()))
 
@@ -75,7 +77,7 @@ class Family(unittest.TestCase):
     def test_both_pages_include_the_family_table(self):
         for layout in ("company.html", "index.html"):
             with self.subTest(layout=layout):
-                self.assertIn("{{> family}}", (ROOT / "_layouts" / layout).read_text())
+                self.assertIn("{{> partials/family}}", (ROOT / "_layouts" / layout).read_text())
 
 
 def manifest(schema, rows):

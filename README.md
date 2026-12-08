@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/satellion.github.io/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/satellion.github.io/pages.yml?branch=main&style=for-the-badge&logo=github&label=Build" alt="Build" /></a>
+  <a href="https://github.com/sebastienrousseau/satellion.github.io/actions/workflows/deploy-cloudflare.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/satellion.github.io/deploy-cloudflare.yml?branch=main&style=for-the-badge&logo=github&label=Build" alt="Build" /></a>
   <a href="https://github.com/sebastienrousseau/satellion.github.io/blob/main/DEVELOPMENT.md#coverage"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fsatellion.com%2Fcoverage.json&style=for-the-badge&logo=codecov&logoColor=white" alt="Coverage" /></a>
   <a href="https://github.com/sebastienrousseau/satellion.github.io/releases"><img src="https://img.shields.io/github/v/release/sebastienrousseau/satellion.github.io?style=for-the-badge&color=fc8d62&logo=github&label=Release" alt="Release" /></a>
   <a href="https://satellion.com/"><img src="https://img.shields.io/badge/docs-manual-007d9c?style=for-the-badge&labelColor=555555&logo=readthedocs&logoColor=white" alt="Docs" /></a>
@@ -208,9 +208,11 @@ make name-guard
 [DEVELOPMENT.md](DEVELOPMENT.md) maps every CI gate to its local command.
 Pull requests run `ci.yml` (tests, coverage, complexity, versions, core build),
 `docs-lint.yml` (REUSE, markdownlint, codespell, links, README template,
-retired name), `pages.yml` (the full site and the page's numbers), DCO,
-PR-base, CodeQL and OpenSSF Scorecard. Pushes to `main` and a daily schedule
-build and deploy the site to GitHub Pages. Commits follow Conventional
+retired name), `deploy-cloudflare.yml` (the full site, the page's numbers
+and a dry run of the Workers configuration), DCO, PR-base, CodeQL and
+OpenSSF Scorecard. Pushes to `feat/**` branches deploy a preview to
+workers.dev; pushes to `main` and a daily schedule build and deploy the
+site to Cloudflare Workers static assets. Commits follow Conventional
 Commits, are signed, and carry a DCO sign-off.
 
 ---
@@ -256,8 +258,8 @@ own.
 ## License
 
 Licensed under the **[GNU General Public License v3.0 only](LICENSE)**, as
-passmcp is. The layouts in `_layouts/` are MIT, vendored from the SSG theme
-suite ([REUSE.toml](REUSE.toml)). The Satellion name and marks are not
+passmcp is. The layouts in `_layouts/` are MIT: they are the orbit theme of
+the SSG theme suite ([REUSE.toml](REUSE.toml)). The Satellion name and marks are not
 licensed.
 
 <p align="right"><a href="#contents">Back to Top</a></p>

@@ -52,12 +52,15 @@ equivalent of every CI gate. This file is only the constraints.
 ## Things that look like bugs and are not
 
 - **`dist/` and `.build/` are not in the tree.** They are build output.
-- **`_layouts/family.html` is generated.** `make family` renders it from
+- **`_layouts/partials/family.html` is generated.** `make family` renders it from
   passmcp's `ecosystem.json`; change the manifest in passmcp, not the file.
 - **`_layouts/` and `graph-demo/_layouts/` are MIT, the rest
-  GPL-3.0-only.** The layouts are vendored from the SSG theme suite;
-  `REUSE.toml` records it. `_layouts/csp.html`, the site's one
-  Content-Security-Policy, is the site's own.
+  GPL-3.0-only.** `_layouts/` is the orbit theme of the SSG theme suite
+  (`make theme-sync`); `REUSE.toml` records it. The theme is anonymous:
+  every brand string, logo and link comes from each page's front matter.
+  `_layouts/partials/csp.html`, the site's one Content-Security-Policy, and
+  `_layouts/partials/family.html` are the site's own copies of the theme's
+  partials.
 - **The ecosystem table says every component is at 0.0.4.** That is the
   family's lockstep version, stated identically in every repository.
 

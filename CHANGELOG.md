@@ -7,6 +7,60 @@ All notable changes to satellion.com are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions move by
 0.0.1 a release, as across the passmcp family.
 
+## [Unreleased]
+
+Prepared on `feat/v0.0.12`; the heading takes the family's 0.0.12 when
+passmcp 0.0.12 is released, because every version reference on the site
+names the family's version (`make verify-versions`).
+
+### Changed
+
+- **Served from Cloudflare Workers static assets, not GitHub Pages.**
+  `wrangler.jsonc` deploys `dist/` as the `satellion` Worker on the route
+  `satellion.com/*` and as `satellion-preview` on workers.dev, with
+  `not_found_handling` `404-page` and `html_handling`
+  `auto-trailing-slash`. `.github/workflows/deploy-cloudflare.yml`
+  replaces `pages.yml`: the same build and checks, a dry run of both
+  Workers on pull requests, a preview from `feat/**` pushes, and
+  production from `main` and the daily run. The `CNAME` file is no
+  longer written.
+- **SSG installed from its release archive.** CI downloads
+  `ssg-v0.0.77-x86_64-unknown-linux-musl.tar.gz` and checks its SHA-256
+  instead of compiling SSG with cargo; `mise.toml` pins `cargo:ssg` 0.0.77
+  for local builds, and `make verify-versions` checks both.
+- **The layouts are the anonymous Orbit theme.** `_layouts/` now has one
+  shell (`base.html`), one header and one footer for both the company
+  pages and the product pages, and `doc` pages use `page`. Every name,
+  logo, link and card image comes from front matter (`brand_*`,
+  `nav_links`, `footer_*`, `og_image`, `copyright_*`), so the layouts
+  carry no satellion or passmcp text. `make theme-sync` copies them from
+  `themes/orbit` of the SSG theme suite, keeping the site's own
+  `partials/csp.html` and `partials/family.html`, and ci.yml's "Layouts
+  match the theme" job compares them at the pinned theme commit
+  (`THEME_SHA` 1d1ee16).
+- **Layouts are MIT.** The owner's decision is that the shared themes are
+  MIT, so `_layouts/**` is MIT in `REUSE.toml`; the content stays
+  GPL-3.0-only.
+- **Gallery accessibility fixes, adopted with the theme.** Card and
+  family-table links are 44px targets, the company palette's muted ink
+  is darker (`#404a69`) and the product palette's dark soft surface
+  (`#252737`) and dark fail colour (`#ff98a6`) move so every pairing
+  reads at 7:1; table headings are 12px. Primary buttons are a flat fill
+  (the second brand colour, darkened to 7:1, shows on hover), because no
+  contrast checker can measure text on a gradient, and the header is
+  opaque rather than translucent glass. The passmcp flame is now an image,
+  `brand/passmcp/logo.svg`, served at `/passmcp/logo.svg`.
+
+### Added
+
+- **A 404 page.** `content/404.md` renders with the company chrome and
+  `scripts/publish_404.py` publishes it as the root `404.html`, marked
+  `noindex, follow` and dropped from every sitemap and feed, so a missing
+  path answers 404 with the site's own page. `worker/notFound.js` answers
+  `/404` itself with a 404 status, not a soft 200.
+- **`docs/WEBSITE-RUNBOOK.md`**, the website standard's per-site runbook,
+  with the evidence for each check.
+
 ## [0.0.11] - 2026-12-03
 
 ### Changed

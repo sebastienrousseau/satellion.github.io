@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 # A release of satellion.com is a signed tag and its release page. There
-# is no file to attach: the site deploys from main (pages.yml). This
+# is no file to attach: the site deploys from main (deploy-cloudflare.yml). This
 # publishes the page beside the tag in the family's layout
 # (scripts/release_page.py): the hand-written highlights from
 # docs/releases/vX.Y.Z.md, GitHub's generated "What's Changed", the

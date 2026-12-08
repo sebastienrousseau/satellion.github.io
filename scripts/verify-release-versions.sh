@@ -61,10 +61,10 @@ ssg=$(sed -nE 's/^SSG_VERSION \?= ([0-9]+\.[0-9]+\.[0-9]+)$/\1/p' Makefile)
 if [ -z "${ssg}" ]; then
   bad "the Makefile sets no SSG_VERSION"
 else
-  ssg_refs=$(grep -rEoH '(SSG|ssg)( \| exactly | --locked --version |[ -])[0-9]+\.[0-9]+\.[0-9]+' \
-    Makefile README.md CONTRIBUTING.md DEVELOPMENT.md AGENTS.md docs/ARCHITECTURE.md REUSE.toml \
+  ssg_refs=$(grep -rEoH '(SSG|ssg)( \| exactly | --locked --version |[ -]|_VERSION: "|" = ")[0-9]+\.[0-9]+\.[0-9]+' \
+    Makefile mise.toml README.md CONTRIBUTING.md DEVELOPMENT.md AGENTS.md docs/ARCHITECTURE.md REUSE.toml \
     .github/workflows graph-demo || true)
-  for f in .github/workflows/ci.yml .github/workflows/pages.yml DEVELOPMENT.md README.md; do
+  for f in .github/workflows/ci.yml .github/workflows/deploy-cloudflare.yml mise.toml DEVELOPMENT.md README.md; do
     grep -q "^${f}:" <<<"${ssg_refs}" || bad "${f} names no SSG version to check"
   done
   if stale=$(grep -Ev "[^0-9.]${ssg//./\\.}\$" <<<"${ssg_refs}"); then

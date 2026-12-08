@@ -3,8 +3,8 @@
 """Every page's footer links the repository the page is about.
 
 footer_links.py runs over the built site in `make core`. These tests hold
-its rules, and hold every content page to a footer_repo and footer_license
-of its own, with the repository its path names.
+its rules, and hold every content page to footer_project_links and a
+footer_license of its own, with the repository its path names.
 Run: python3 -m unittest discover -s scripts
 """
 
@@ -33,8 +33,16 @@ def footer(repo, policy_repo=None):
 
 
 def front_matter(page):
+    """The page's scalar keys, double- or single-quoted (raw HTML is
+    single-quoted so its attributes keep their double quotes)."""
     head = page.read_text().split("---\n")[1]
-    return dict(re.findall(r'^([a-z_-]+): "(.*)"$', head, re.MULTILINE))
+    pairs = re.findall(r"""^([a-z_-]+): (?:"(.*)"|'(.*)')$""", head, re.MULTILINE)
+    return {key: dq or sq.replace("''", "'") for key, dq, sq in pairs}
+
+
+def project_repos(links):
+    """The repositories a footer_project_links value links to."""
+    return {repo for repo, _ in re.findall(rf'href="{GH}/([^"/]+)([^"]*)"', links)}
 
 
 class RepoFor(unittest.TestCase):
@@ -116,15 +124,15 @@ class ContentPages(unittest.TestCase):
             rel = page.relative_to(ROOT / "content").with_suffix(".html").as_posix()
             with self.subTest(page=rel):
                 fields = front_matter(page)
-                self.assertEqual(fields.get("footer_repo"), footer_links.repo_for(rel))
+                self.assertEqual(project_repos(fields.get("footer_project_links", "")), {footer_links.repo_for(rel)})
                 self.assertRegex(fields.get("footer_license", ""), r"(GPL|AGPL|Apache|MIT|CC-BY)")
 
     def test_no_footer_names_a_repository_of_its_own(self):
-        for name in ("footer.html", "footer-company.html"):
-            with self.subTest(footer=name):
-                text = (ROOT / "_layouts" / name).read_text()
-                self.assertNotRegex(text, r"sebastienrousseau/passmcp[a-z-]*/(issues|blob|security)")
-                self.assertIn("{{footer_repo}}", text)
+        # The footer is the orbit theme's, anonymous: the project links come
+        # from each page's footer_project_links.
+        text = (ROOT / "_layouts" / "footer.html").read_text()
+        self.assertNotIn("sebastienrousseau", text)
+        self.assertIn("{{!footer_project_links}}", text)
 
 
 if __name__ == "__main__":

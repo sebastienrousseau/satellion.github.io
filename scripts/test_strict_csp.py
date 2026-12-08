@@ -4,7 +4,7 @@
 
 strict_csp.py runs over the built site in `make core` and over the
 passmcp-graph demo in `make graph-site`. These tests hold its rules, and
-hold the layouts to the single policy in _layouts/csp.html: the site's own
+hold the layouts to the single policy in _layouts/partials/csp.html: the site's own
 origin only. The site runs no analytics, so the policy names no other
 origin and blocks a beacon an edge proxy injects.
 Run: python3 -m unittest discover -s scripts
@@ -22,11 +22,13 @@ sys.path.insert(0, str(Path(__file__).parent))
 import strict_csp
 
 ROOT = Path(__file__).parent.parent
-PARTIAL = ROOT / "_layouts" / "csp.html"
+PARTIAL = ROOT / "_layouts" / "partials" / "csp.html"
+# Each shell and how it includes the partial: the site's layouts keep it
+# under partials/, and make graph-site copies it flat beside the graph
+# demo's pinned layouts.
 SHELLS = (
-    ROOT / "_layouts" / "base.html",
-    ROOT / "_layouts" / "base-company.html",
-    ROOT / "graph-demo" / "_layouts" / "base.html",
+    (ROOT / "_layouts" / "base.html", "{{> partials/csp}}"),
+    (ROOT / "graph-demo" / "_layouts" / "base.html", "{{> csp}}"),
 )
 META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"')
 # The policy, written out here rather than read from strict_csp.POLICY, so
@@ -84,10 +86,10 @@ class Policy(unittest.TestCase):
             self.assertNotIn(word, sources)
 
     def test_every_shell_includes_the_partial_and_no_policy_of_its_own(self):
-        for shell in SHELLS:
-            with self.subTest(shell=shell.name):
+        for shell, include in SHELLS:
+            with self.subTest(shell=str(shell.relative_to(ROOT))):
                 text = shell.read_text()
-                self.assertEqual(text.count("{{> csp}}"), 1)
+                self.assertEqual(text.count(include), 1)
                 self.assertNotIn('Content-Security-Policy" content', text)
                 self.assertNotIn("form_origin", text)
 
