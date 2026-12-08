@@ -36,8 +36,8 @@ names the family's version (`make verify-versions`).
   carry no satellion or passmcp text. `make theme-sync` copies them from
   `themes/orbit` of the SSG theme suite, keeping the site's own
   `partials/csp.html` and `partials/family.html`, and ci.yml's "Layouts
-  match the theme" job compares them at a pinned commit once the theme is
-  published (`THEME_SHA` is `PENDING-orbit` until then).
+  match the theme" job compares them at the pinned theme commit
+  (`THEME_SHA` 1d1ee16).
 - **Layouts are MIT.** The owner's decision is that the shared themes are
   MIT, so `_layouts/**` is MIT in `REUSE.toml`; the content stays
   GPL-3.0-only.

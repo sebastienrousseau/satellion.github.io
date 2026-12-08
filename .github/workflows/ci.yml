@@ -127,9 +127,7 @@ jobs:
   # _layouts/ differ from it (partials/csp.html and partials/family.html,
   # the site's own, excepted), so a layout change made here without the
   # theme change (or the reverse) is caught in review. Bump THEME_SHA in the same pull
-  # request that runs make theme-sync. Until themes/orbit is published
-  # THEME_SHA is "PENDING-orbit": the job says so in a warning and checks
-  # nothing, and pinning the first commit turns the check on.
+  # request that runs make theme-sync.
   layouts-theme:
     name: Layouts match the theme
     runs-on: ubuntu-latest
@@ -137,27 +135,15 @@ jobs:
     permissions:
       contents: read
     env:
-      THEME_SHA: "PENDING-orbit"
+      THEME_SHA: "1d1ee165856e380a75e92c03bd0d2a9c06ade868"
     steps:
-      - name: Is the theme pinned?
-        id: pin
-        run: |
-          if [ "${THEME_SHA#PENDING-}" != "${THEME_SHA}" ]; then
-            echo "::warning::themes/orbit is not published in ssg-themes.github.io yet; pin THEME_SHA to turn this check on."
-            echo "pinned=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "pinned=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Checkout
-        if: steps.pin.outputs.pinned == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           show-progress: false
 
       - name: Check out the theme at its pinned commit
-        if: steps.pin.outputs.pinned == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sebastienrousseau/ssg-themes.github.io
@@ -167,7 +153,6 @@ jobs:
           show-progress: false
 
       - name: Diff _layouts/ against the theme
-        if: steps.pin.outputs.pinned == 'true'
         run: |
           make theme-sync THEME_DIR=.theme/themes/orbit
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
