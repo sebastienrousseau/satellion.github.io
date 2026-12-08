@@ -6,7 +6,7 @@ usage: strict_csp.py [--header-only] <site directory>
 
 satellion.com allows scripts, styles and connections from its own origin
 only, and runs no analytics. Every page carries that policy as a meta tag
-(_layouts/csp.html); a browser applies it as well as whatever header the
+(_layouts/partials/csp.html); a browser applies it as well as whatever header the
 edge sends, so a beacon an edge proxy injects is blocked.
 
 This reads every HTML file under the directory and fails on:

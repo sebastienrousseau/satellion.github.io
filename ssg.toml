@@ -28,5 +28,5 @@ enabled = true
 
 # No [edge_headers]: the site deploys to Cloudflare Workers static assets
 # (wrangler.jsonc), and the headers SSG writes carry SSG's default policy,
-# not _layouts/csp.html. The response header is set in the Cloudflare zone; scripts/strict_csp.py fails a build that
+# not _layouts/partials/csp.html. The response header is set in the Cloudflare zone; scripts/strict_csp.py fails a build that
 # ships one of these files again.

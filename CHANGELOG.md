@@ -28,11 +28,28 @@ names the family's version (`make verify-versions`).
   `ssg-v0.0.77-x86_64-unknown-linux-musl.tar.gz` and checks its SHA-256
   instead of compiling SSG with cargo; `mise.toml` pins `cargo:ssg` 0.0.77
   for local builds, and `make verify-versions` checks both.
-- **The layouts follow the satellion theme.** `make theme-sync` copies
-  `_layouts/` from `themes/satellion` of the SSG theme suite, keeping the
-  site's own `csp.html` and `family.html`, and ci.yml's "Layouts match
-  the theme" job compares them at a pinned commit once the theme is
-  published.
+- **The layouts are the anonymous Orbit theme.** `_layouts/` now has one
+  shell (`base.html`), one header and one footer for both the company
+  pages and the product pages, and `doc` pages use `page`. Every name,
+  logo, link and card image comes from front matter (`brand_*`,
+  `nav_links`, `footer_*`, `og_image`, `copyright_*`), so the layouts
+  carry no satellion or passmcp text. `make theme-sync` copies them from
+  `themes/orbit` of the SSG theme suite, keeping the site's own
+  `partials/csp.html` and `partials/family.html`, and ci.yml's "Layouts
+  match the theme" job compares them at a pinned commit once the theme is
+  published (`THEME_SHA` is `PENDING-orbit` until then).
+- **Layouts are MIT.** The owner's decision is that the shared themes are
+  MIT, so `_layouts/**` is MIT in `REUSE.toml`; the content stays
+  GPL-3.0-only.
+- **Gallery accessibility fixes, adopted with the theme.** Card and
+  family-table links are 44px targets, the company palette's muted ink
+  is darker (`#404a69`) and the product palette's dark soft surface
+  (`#252737`) and dark fail colour (`#ff98a6`) move so every pairing
+  reads at 7:1; table headings are 12px. Primary buttons are a flat fill
+  (the second brand colour, darkened to 7:1, shows on hover), because no
+  contrast checker can measure text on a gradient, and the header is
+  opaque rather than translucent glass. The passmcp flame is now an image,
+  `brand/passmcp/logo.svg`, served at `/passmcp/logo.svg`.
 
 ### Added
 

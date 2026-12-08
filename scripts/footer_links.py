@@ -5,8 +5,8 @@
 usage: footer_links.py <built site directory>
 
 Every page's footer links the source, the issues and the security policy
-of the repository the page is about, from the page's footer_repo front
-matter. A copied page or a missing key would send a reader who wants to
+of the repository the page is about, from the page's footer_project_links
+front matter. A copied page or a missing key would send a reader who wants to
 report a vulnerability in passmcp-lsp to passmcp's policy instead. This
 derives the repository from the page's path, independently of the front
 matter, and fails when the footer's "Source on GitHub" or "Security

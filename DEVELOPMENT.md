@@ -42,7 +42,7 @@ CI job; the command reproduces it locally.
 | Every version reference agrees, the SSG pin included | `make verify-versions` | `ci.yml` |
 | The core pages build | `make core` | `ci.yml`, `deploy-cloudflare.yml` |
 | SSG's quality gate passes every pillar, its accessibility report is empty and `manifest.json` has no null field | `make core` (runs `scripts/quality_gate.py dist`) | `ci.yml`, `deploy-cloudflare.yml` |
-| Every page carries `_layouts/csp.html`'s policy and needs nothing it blocks, and no edge header file ships | `make core` (runs `scripts/strict_csp.py dist`) | `ci.yml`, `deploy-cloudflare.yml` |
+| Every page carries `_layouts/partials/csp.html`'s policy and needs nothing it blocks, and no edge header file ships | `make core` (runs `scripts/strict_csp.py dist`) | `ci.yml`, `deploy-cloudflare.yml` |
 | The passmcp-graph demo builds and passes both checks | `make graph-site` | `deploy-cloudflare.yml` (through `make site`) |
 | passmcp's sample report needs nothing the policy header blocks, from passmcp `SAMPLE_CSP_FROM` on | `make check-sample-csp` | `deploy-cloudflare.yml` (through `make site`) |
 | The full site builds against a passmcp release | `make site` | `deploy-cloudflare.yml` |

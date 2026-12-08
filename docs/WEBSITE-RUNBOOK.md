@@ -67,7 +67,7 @@ paths: none.
   Pending: owner zone script (2026-12-08: HSTS, `nosniff`,
   `Referrer-Policy`, `Permissions-Policy` and `X-Frame-Options: DENY`
   are set; no `Content-Security-Policy` response header, every page
-  carries `_layouts/csp.html` as a meta policy)
+  carries `_layouts/partials/csp.html` as a meta policy)
 - [ ] Cache rule for fingerprinted assets. Pending: owner zone script
 - [ ] WAF managed rules and the scanner/method block rule. Pending: owner
   zone script

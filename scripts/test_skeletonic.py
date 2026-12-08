@@ -21,7 +21,8 @@ LAYOUTS = ROOT / "_layouts"
 # sha256 of css/core/skeletonic.min.css in skeletonic-stylus 3.0.0's
 # package, as ssg-themes' scripts/validate.py pins it.
 SKELETONIC_3_0_0 = "116dcdcf51009485eb2dbb6f5c773856f437d972ef277b31e2ee4ef587e1fb09"
-SHELLS = ("base.html", "base-company.html")
+# One shell since the layouts became the orbit theme (ssg-themes).
+SHELLS = ("base.html",)
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="\{\{site_path\}\}([^"]+)" />')
 
 

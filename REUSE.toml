@@ -13,24 +13,22 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "GPL-3.0-only"
 
-# The layouts are vendored from the passmcp theme in the SSG theme suite
-# (github.com/sebastienrousseau/ssg-themes.github.io), whose theme.json
-# declares MIT, as they were in passmcp's repository. "override" because the
-# footers render a copyright line for the site they build, which is page
-# text about passmcp, not a notice about the template.
+# The layouts are the orbit theme of the SSG theme suite
+# (github.com/sebastienrousseau/ssg-themes.github.io, themes/orbit/), which
+# is MIT, sample content included. The owner's decision (2026-12-08): every
+# theme is MIT, so everything under _layouts/ is MIT, including the two
+# partials the site keeps as its own, partials/csp.html (the site's one
+# Content-Security-Policy, GPL-3.0-only until then) and
+# partials/family.html (which `make family` writes). The theme is anonymous: the brand strings, logos
+# and links each page shows come from its front matter under content/,
+# which stays GPL-3.0-only with the rest of the repository. "override"
+# because the footers render a copyright line for the site they build,
+# which is page text, not a notice about the template.
 [[annotations]]
 path = ["_layouts/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2024 - 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "MIT"
-
-# The site's one Content-Security-Policy, written for this site, not
-# vendored: GPL-3.0-only like the rest of the repository.
-[[annotations]]
-path = ["_layouts/csp.html"]
-precedence = "override"
-SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
-SPDX-License-Identifier = "GPL-3.0-only"
 
 # The passmcp-graph demo's layouts are vendored from the Control Centre
 # theme in the SSG theme suite: themes/control-centre/_layouts/ of

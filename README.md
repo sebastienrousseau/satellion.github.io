@@ -258,8 +258,8 @@ own.
 ## License
 
 Licensed under the **[GNU General Public License v3.0 only](LICENSE)**, as
-passmcp is. The layouts in `_layouts/` are MIT, vendored from the SSG theme
-suite ([REUSE.toml](REUSE.toml)). The Satellion name and marks are not
+passmcp is. The layouts in `_layouts/` are MIT: they are the orbit theme of
+the SSG theme suite ([REUSE.toml](REUSE.toml)). The Satellion name and marks are not
 licensed.
 
 <p align="right"><a href="#contents">Back to Top</a></p>

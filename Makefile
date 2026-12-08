@@ -100,13 +100,13 @@ graph-export: graph
 # with graph-demo/ssg.toml into a directory of its own, because SSG wipes
 # its output directory and dist/ is the main build's. It must pass SSG's
 # quality gate and run under the site's Content-Security-Policy
-# (_layouts/csp.html), which allows no inline script or style. site
+# (_layouts/partials/csp.html), which allows no inline script or style. site
 # copies it into dist/.
 graph-site: graph-export
 	@$(SSG_PIN)
 	# The theme's layouts with the site's one Content-Security-Policy.
 	rm -rf $(WORK)/graph-demo-content $(WORK)/graph-demo-layouts && mkdir -p $(WORK)/graph-demo-layouts
-	cp graph-demo/_layouts/* _layouts/csp.html $(WORK)/graph-demo-layouts/
+	cp graph-demo/_layouts/* _layouts/partials/csp.html $(WORK)/graph-demo-layouts/
 	python3 scripts/graph_demo.py $(WORK)/graph-export.json $(WORK)/graph-demo-content/index.md $(PASSMCP_GRAPH_REF)
 	ssg build -f graph-demo/ssg.toml
 	cp brand/satellion/favicon.ico $(WORK)/graph-demo-site/favicon.ico
@@ -139,10 +139,10 @@ graph-shot: graph-demo
 FAMILY_MANIFEST ?= $(WORK)/passmcp/ecosystem.json
 
 family: passmcp
-	python3 scripts/family.py $(FAMILY_MANIFEST) _layouts/family.html $(PASSMCP_REF)
+	python3 scripts/family.py $(FAMILY_MANIFEST) _layouts/partials/family.html $(PASSMCP_REF)
 
 check-family: passmcp
-	python3 scripts/family.py $(FAMILY_MANIFEST) _layouts/family.html $(PASSMCP_REF) --check
+	python3 scripts/family.py $(FAMILY_MANIFEST) _layouts/partials/family.html $(PASSMCP_REF) --check
 
 # Fuzz family.py, which writes passmcp's ecosystem.json into the site's
 # markup, with Atheris for FUZZ_TIME seconds (scripts/fuzz_family.py says
@@ -290,19 +290,22 @@ demo: core
 serve: site
 	cd $(DIST) && python3 -m http.server 8000
 
-# _layouts/ comes from the satellion theme in ssg-themes.github.io; CI
+# _layouts/ comes from the orbit theme in ssg-themes.github.io; CI
 # (ci.yml, "Layouts match the theme") fails when it differs from the theme
-# at its pinned commit. csp.html, the site's one Content-Security-Policy,
-# and family.html, which `make family` renders from passmcp's
-# ecosystem.json, are the site's own and are kept as they are.
-SITE_LAYOUTS := csp.html family.html
+# at its pinned commit. The theme is anonymous: every brand string, logo
+# and link on a page comes from that page's front matter. The theme's two
+# partials are the site's own here and are kept as they are:
+# partials/csp.html, the site's one Content-Security-Policy, and
+# partials/family.html, which `make family` renders from passmcp's
+# ecosystem.json.
+SITE_LAYOUTS := partials/csp.html partials/family.html
 theme-sync:
 	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)" >&2; exit 1; }
-	rm -rf $(WORK)/site-layouts && mkdir -p $(WORK)/site-layouts
-	cd _layouts && cp $(SITE_LAYOUTS) $(CURDIR)/$(WORK)/site-layouts/
+	rm -rf $(WORK)/site-layouts
+	for f in $(SITE_LAYOUTS); do mkdir -p "$(WORK)/site-layouts/$$(dirname "$$f")" && cp "_layouts/$$f" "$(WORK)/site-layouts/$$f" || exit 1; done
 	rm -rf _layouts
 	cp -R "$(THEME_DIR)/_layouts" _layouts
-	cp $(WORK)/site-layouts/* _layouts/
+	cp -R $(WORK)/site-layouts/. _layouts/
 	@git --no-pager diff --stat -- _layouts
 
 clean:
