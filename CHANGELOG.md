@@ -7,6 +7,43 @@ All notable changes to satellion.com are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions move by
 0.0.1 a release, as across the passmcp family.
 
+## [Unreleased]
+
+Prepared on `feat/v0.0.12`; the heading takes the family's 0.0.12 when
+passmcp 0.0.12 is released, because every version reference on the site
+names the family's version (`make verify-versions`).
+
+### Changed
+
+- **Served from Cloudflare Workers static assets, not GitHub Pages.**
+  `wrangler.jsonc` deploys `dist/` as the `satellion` Worker on the route
+  `satellion.com/*` and as `satellion-preview` on workers.dev, with
+  `not_found_handling` `404-page` and `html_handling`
+  `auto-trailing-slash`. `.github/workflows/deploy-cloudflare.yml`
+  replaces `pages.yml`: the same build and checks, a dry run of both
+  Workers on pull requests, a preview from `feat/**` pushes, and
+  production from `main` and the daily run. The `CNAME` file is no
+  longer written.
+- **SSG installed from its release archive.** CI downloads
+  `ssg-v0.0.77-x86_64-unknown-linux-musl.tar.gz` and checks its SHA-256
+  instead of compiling SSG with cargo; `mise.toml` pins `cargo:ssg` 0.0.77
+  for local builds, and `make verify-versions` checks both.
+- **The layouts follow the satellion theme.** `make theme-sync` copies
+  `_layouts/` from `themes/satellion` of the SSG theme suite, keeping the
+  site's own `csp.html` and `family.html`, and ci.yml's "Layouts match
+  the theme" job compares them at a pinned commit once the theme is
+  published.
+
+### Added
+
+- **A 404 page.** `content/404.md` renders with the company chrome and
+  `scripts/publish_404.py` publishes it as the root `404.html`, marked
+  `noindex, follow` and dropped from every sitemap and feed, so a missing
+  path answers 404 with the site's own page. `worker/notFound.js` answers
+  `/404` itself with a 404 status, not a soft 200.
+- **`docs/WEBSITE-RUNBOOK.md`**, the website standard's per-site runbook,
+  with the evidence for each check.
+
 ## [0.0.11] - 2026-12-03
 
 ### Changed

@@ -20,7 +20,7 @@ The Makefile splits the build. `make core` builds everything that needs no
 passmcp release: the company page, the product page with its committed
 numbers, the Go module and format pages, both icon sets and security.txt.
 `make site` is `core` plus what comes from a release: fresh numbers, the
-manual and the sample report. `pages.yml` deploys `core` alone when passmcp
+manual and the sample report. `deploy-cloudflare.yml` (formerly `pages.yml`) deploys `core` alone when passmcp
 has no release tag, and `ci.yml` builds `core` on every pull request.
 
 ## Consequences

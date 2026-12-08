@@ -7,7 +7,7 @@
 # release: the sample report is passmcp run against its fixture server, the
 # manual is passmcp's docs/, and the page's numbers come from that report.
 
-.PHONY: all core site passmcp sample data check-data check-sample-csp family check-family manual graph graph-demo graph-shot graph-export graph-site fuzz test coverage coverage-publish verify-versions readme-check lint ruff complexity check serve clean help name-guard demo build
+.PHONY: all core site passmcp sample data check-data check-sample-csp family check-family manual graph graph-demo graph-shot graph-export graph-site theme-sync fuzz test coverage coverage-publish verify-versions readme-check lint ruff complexity check serve clean help name-guard demo build
 
 build: core
 
@@ -218,6 +218,9 @@ manual: passmcp
 core:
 	@$(SSG_PIN)
 	ssg build -f ssg.toml
+	# The 404 page at the root 404.html, which the host serves with a 404
+	# status for every missing path, noindexed and out of every sitemap.
+	python3 scripts/publish_404.py $(DIST)
 	# SSG renders pages and templates; static files are copied after it,
 	# because it wipes its output directory on every build.
 	mkdir -p $(DIST)/images && cp -R images/. $(DIST)/images/
@@ -240,7 +243,12 @@ core:
 	# Every footer links the source and security policy of the repository
 	# its page is about.
 	python3 scripts/footer_links.py $(DIST)
-	echo satellion.com > $(DIST)/CNAME
+	# CNAME is a file only GitHub Pages reads; the site is served by
+	# Cloudflare Workers static assets (wrangler.jsonc).
+	rm -f $(DIST)/CNAME
+	# SSG's build caches stay out of the deploy; wrangler reads the
+	# patterns from the assets directory (a name matches at any depth).
+	printf '%s\n' .meta .ssg-cache .ssg-plugin-cache.json > $(DIST)/.assetsignore
 	@echo "core: built $(DIST)"
 
 # site is core plus what comes from the passmcp release: the numbers on the
@@ -281,6 +289,21 @@ demo: core
 
 serve: site
 	cd $(DIST) && python3 -m http.server 8000
+
+# _layouts/ comes from the satellion theme in ssg-themes.github.io; CI
+# (ci.yml, "Layouts match the theme") fails when it differs from the theme
+# at its pinned commit. csp.html, the site's one Content-Security-Policy,
+# and family.html, which `make family` renders from passmcp's
+# ecosystem.json, are the site's own and are kept as they are.
+SITE_LAYOUTS := csp.html family.html
+theme-sync:
+	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)" >&2; exit 1; }
+	rm -rf $(WORK)/site-layouts && mkdir -p $(WORK)/site-layouts
+	cd _layouts && cp $(SITE_LAYOUTS) $(CURDIR)/$(WORK)/site-layouts/
+	rm -rf _layouts
+	cp -R "$(THEME_DIR)/_layouts" _layouts
+	cp $(WORK)/site-layouts/* _layouts/
+	@git --no-pager diff --stat -- _layouts
 
 clean:
 	rm -rf $(WORK) $(DIST)

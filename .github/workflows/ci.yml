@@ -6,7 +6,8 @@ name: CI
 # The gates that need no passmcp release: the site's scripts' tests under
 # the coverage gate, every version reference against the CHANGELOG, and the
 # core build (the company page, the product page with its committed
-# numbers, the Go module and format pages, security.txt). pages.yml builds
+# numbers, the Go module and format pages, security.txt), and the layouts
+# against the satellion theme. deploy-cloudflare.yml builds
 # and deploys the full site against passmcp's release; this workflow is
 # what a pull request must pass whatever passmcp has released.
 
@@ -21,6 +22,12 @@ permissions: {}
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  SSG_VERSION: "0.0.77"
+  # SHA-256 of ssg-v0.0.77-x86_64-unknown-linux-musl.tar.gz, as published
+  # with the release; the job stops if the download differs.
+  SSG_SHA256: "4e2633b0eb55bdfeac9f585e1b1f32a8f5d4b12fcf6eaaa36593982db5a55452"
 
 jobs:
   test:
@@ -104,7 +111,66 @@ jobs:
       # The Makefile refuses any other version, so the floor is enforced
       # where it is stated.
       - name: Install SSG
-        run: cargo install ssg --locked --version 0.0.77
+        run: |
+          archive="ssg-v${SSG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/sebastienrousseau/static-site-generator/releases/download/v${SSG_VERSION}/${archive}"
+          echo "${SSG_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" && tar -xzf "$archive" -C "$HOME/.local/bin" ssg
+          rm -f "$archive"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: The pages that need no passmcp release build
         run: make core
+
+  # _layouts/ comes from the satellion theme in ssg-themes.github.io.
+  # Check the theme out at a pinned commit and fail when the committed
+  # _layouts/ differ from it (csp.html and family.html, the site's own,
+  # excepted), so a layout change made here without the theme change (or
+  # the reverse) is caught in review. Bump THEME_SHA in the same pull
+  # request that runs make theme-sync. Until themes/satellion is published
+  # THEME_SHA is "pending": the job says so in a warning and checks
+  # nothing, and pinning the first commit turns the check on.
+  layouts-theme:
+    name: Layouts match the theme
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      THEME_SHA: "pending"
+    steps:
+      - name: Is the theme pinned?
+        id: pin
+        run: |
+          if [ "${THEME_SHA}" = pending ]; then
+            echo "::warning::themes/satellion is not published in ssg-themes.github.io yet; pin THEME_SHA to turn this check on."
+            echo "pinned=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "pinned=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.pin.outputs.pinned == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          show-progress: false
+
+      - name: Check out the theme at its pinned commit
+        if: steps.pin.outputs.pinned == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sebastienrousseau/ssg-themes.github.io
+          ref: ${{ env.THEME_SHA }}
+          path: .theme
+          persist-credentials: false
+          show-progress: false
+
+      - name: Diff _layouts/ against the theme
+        if: steps.pin.outputs.pinned == 'true'
+        run: |
+          make theme-sync THEME_DIR=.theme/themes/satellion
+          if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
+            echo "::error::_layouts/ differs from themes/satellion at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            exit 1
+          fi

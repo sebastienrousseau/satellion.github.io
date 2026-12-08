@@ -22,7 +22,7 @@ records both).
 writes the page's numbers from that report with `scripts/site_data.py`. The
 manual is built from the same checkout with MkDocs `--strict`. Pull requests
 run `make check-data`, which fails when the committed page differs from what
-the release produces. `pages.yml` runs daily, so a new passmcp release
+the release produces. `deploy-cloudflare.yml` (formerly `pages.yml`) runs daily, so a new passmcp release
 reaches the site within a day without a token from passmcp's repository.
 
 ## Consequences

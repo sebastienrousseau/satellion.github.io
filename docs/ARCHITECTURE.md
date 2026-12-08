@@ -54,7 +54,9 @@ Makefile      Every build and gate target
    fails it unless every page carries the policy in `_layouts/csp.html`
    (the same as Cloudflare's header) and needs no inline script or style
    and nothing from another origin.
-7. `CNAME` is written for GitHub Pages.
+7. `scripts/publish_404.py` moves the 404 page to the root `404.html`,
+   which the host serves for every missing path, noindexed and out of
+   every sitemap and feed.
 
 `make site` (ADR 0001) adds, before `core`: a passmcp checkout at a release
 tag, its sample report, `scripts/site_data.py` writing the product page's
@@ -84,7 +86,10 @@ same quality gate and policy check.
 
 ## Deployment
 
-`.github/workflows/pages.yml` builds on every push to `main`, daily and on
-demand, and deploys `dist/` to GitHub Pages with the custom domain
-satellion.com. It builds `make site` when passmcp has a release and
+`.github/workflows/deploy-cloudflare.yml` builds on every push to `main`,
+daily and on demand, and deploys `dist/` to Cloudflare Workers static
+assets (`wrangler.jsonc`): the `satellion` Worker on the route
+`satellion.com/*`. Pushes to `feat/**` branches deploy the
+`satellion-preview` Worker to workers.dev, and pull requests dry-run both.
+`worker/notFound.js` answers `/404` with a 404 status. It builds `make site` when passmcp has a release and
 `make core` otherwise, then adds `coverage.json`.
