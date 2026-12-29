@@ -13,6 +13,9 @@ paths: none.
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `satellion` is now `satellion-site` and `satellion-preview` is now
+  `satellion-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route satellion.com/*
   (`wrangler.jsonc`; `wrangler deploy --dry-run` for both environments,
   2026-12-08: bindings `env.ASSETS`, no error)

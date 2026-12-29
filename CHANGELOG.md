@@ -15,6 +15,9 @@ names the family's version (`make verify-versions`).
 
 ### Changed
 
+- The Cloudflare Workers say what they are: `satellion` is now `satellion-site` and
+  `satellion-preview` is now `satellion-site-preview`. The route and the site are
+  unchanged.
 - **Served from Cloudflare Workers static assets, not GitHub Pages.**
   `wrangler.jsonc` deploys `dist/` as the `satellion` Worker on the route
   `satellion.com/*` and as `satellion-preview` on workers.dev, with
