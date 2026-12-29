@@ -88,8 +88,8 @@ same quality gate and policy check.
 
 `.github/workflows/deploy-cloudflare.yml` builds on every push to `main`,
 daily and on demand, and deploys `dist/` to Cloudflare Workers static
-assets (`wrangler.jsonc`): the `satellion` Worker on the route
+assets (`wrangler.jsonc`): the `satellion-site` Worker on the route
 `satellion.com/*`. Pushes to `feat/**` branches deploy the
-`satellion-preview` Worker to workers.dev, and pull requests dry-run both.
+`satellion-site-preview` Worker to workers.dev, and pull requests dry-run both.
 `worker/notFound.js` answers `/404` with a 404 status. It builds `make site` when passmcp has a release and
 `make core` otherwise, then adds `coverage.json`.
